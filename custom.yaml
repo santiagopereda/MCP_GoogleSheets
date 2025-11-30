@@ -1,0 +1,69 @@
+version: 2
+name: custom
+displayName: Custom MCP Servers
+registry:
+  googlesheets:
+    description: "Bridge between MCP clients and Google Sheets API - enables spreadsheet management, data access, and table operations"
+    title: "Google Sheets"
+    type: server
+    dateAdded: "2025-10-11T00:00:00Z"
+    image: googlesheets-mcp-server:latest
+    ref: ""
+    readme: ""
+    toolsUrl: ""
+    source: ""
+    upstream: ""
+    icon: ""
+    tools:
+      - name: list_spreadsheets
+      - name: create_spreadsheet
+      - name: get_sheet_data
+      - name: get_sheet_formulas
+      - name: update_cells
+      - name: batch_update_cells
+      - name: add_rows
+      - name: list_sheets
+      - name: create_sheet
+      - name: get_multiple_sheet_data
+      - name: get_multiple_spreadsheet_summary
+      - name: share_spreadsheet
+      - name: add_columns
+      - name: copy_sheet
+      - name: rename_sheet
+      - name: add_conditional_formatting
+      - name: update_conditional_formatting
+      - name: list_tables
+      - name: create_table
+      - name: get_table_data
+      - name: insert_table_rows
+      - name: update_table_rows
+      - name: delete_table_rows
+      - name: add_table_columns
+      - name: rename_table_column
+      - name: export_table_as_csv
+      - name: import_csv_to_table
+    config:
+      - name: googlesheets
+        description: Configure Google Sheets API credentials
+        type: object
+        properties:
+          credentials_path:
+            type: string
+            description: Path to Google service account JSON file
+        required:
+          - credentials_path
+    volumes:
+      - '{{googlesheets.credentials_path}}:/app/credentials.json:ro'
+    env:
+      - name: GOOGLE_APPLICATION_CREDENTIALS
+        value: /app/credentials.json
+    metadata:
+      category: productivity
+      tags:
+        - google
+        - sheets
+        - spreadsheet
+        - data
+        - automation
+      license: MIT
+      owner: local
